@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "muse-watch",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    // GMAIL, MUSE and THREAD come from ../private.env through ../deploy
+    // "yes": Muse's replies in that thread open in full on the watch
+    "FULL_REPLIES": "yes"
+  },
+  // set by ../deploy, never kept here: KEY, GMAIL_PASSWORD
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "Desk" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Desk"] }]
+}

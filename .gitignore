@@ -1,0 +1,12 @@
+/target
+/.sdk
+/shots
+/runs
+/.key
+node_modules
+.wrangler
+.build
+muse-watch.wp2app
+host.txt
+private.env
+icon.private.svg

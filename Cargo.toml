@@ -1,0 +1,25 @@
+[workspace]
+exclude = [".sdk"]
+
+[package]
+name = "muse-watch"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+cmf-wp2-app = { path = ".sdk/cmf-watch-sdk/sdk/cmf-wp2-app" }
+cmf-wp2-ui = { path = ".sdk/cmf-watch-sdk/sdk/cmf-wp2-ui" }
+
+[[bin]]
+name = "muse-watch"
+bench = false
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1

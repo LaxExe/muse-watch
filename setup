@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Once after cloning: fetches the watch SDK, and FMC Companion for the tests. Needs git, rustup and uv.
+set -euo pipefail
+cd "$(dirname "$0")"
+sdk=.sdk/cmf-watch-sdk
+[ -d "$sdk" ] || git clone -q https://github.com/fmctools/cmf-watch-sdk "$sdk"
+git -C "$sdk" checkout -q 3d9de6531dad9ca0459c0dd21395d529003e77f3
+[ -f host.txt ] || cp host.example.txt host.txt # ./deploy puts the real address in
+companion=.sdk/companion
+[ -d "$companion" ] || git clone -q https://github.com/fmctools/companion "$companion"
+git -C "$companion" checkout -q 5ca093db490dea9c5e898ef508ea4459bf4eb43e
+rustup target add thumbv7em-none-eabi
+rustup component add llvm-tools

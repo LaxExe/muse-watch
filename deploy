@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Puts the web service on your own Cloudflare account and builds the watch file that talks to it.
+# Run it in a terminal: it asks you to sign in to Cloudflare and to type the Gmail app password.
+# Running it again updates both and keeps the key and password. ./deploy password asks for a new app password.
+set -euo pipefail
+cd "$(dirname "$0")"
+[ -t 0 ] || { echo "Run this in a terminal: it has questions for you."; exit 1; }
+export WRANGLER_SEND_METRICS=false
+root=$PWD
+[ -f private.env ] || { echo "Copy private.example.env to private.env and fill it in first."; exit 1; }
+. ./private.env
+[ -d .sdk/cmf-watch-sdk ] || ./setup
+cd worker
+npm ci --silent
+npx wrangler whoami 2>/dev/null | grep -q '@\|Account ID' || npx wrangler login
+npx wrangler whoami | grep -v '^- \|^  - ' || true
+read -r -p "Use this Cloudflare account? [y = yes, n = sign in to another] " yes
+[ "$yes" = y ] || npx wrangler login
+
+echo; echo "Putting the service online"
+out=$root/target/deployed; mkdir -p "$root/target"; rm -f "$out"
+WRANGLER_OUTPUT_FILE_PATH=$out npx wrangler deploy --var "GMAIL:$GMAIL" --var "MUSE:$MUSE" --var "THREAD:$THREAD"
+host=$(grep -oE '[a-z0-9.-]+\.workers\.dev' "$out" | head -1)
+[ -n "$host" ] || { echo "Cloudflare named no workers.dev address."; exit 1; }
+
+# the key goes in by file, never as an argument
+if [ ! -s "$root/.key" ]; then (umask 077; openssl rand -hex 16 | tr -d '\n' > "$root/.key"); fi
+npx wrangler secret put KEY < "$root/.key"
+if [ "${1:-}" = password ] || ! npx wrangler secret list | grep -q GMAIL_PASSWORD; then
+  echo; echo "Paste the 16-letter Gmail app password (it goes to Cloudflare, nowhere else):"
+  npx wrangler secret put GMAIL_PASSWORD
+fi
+
+echo; echo "Signing in to Gmail from the service"
+for try in 1 2 3 4 5 6; do
+  code=$(printf 'Authorization: Bearer %s' "$(cat "$root/.key")" | curl -s -o "$root/target/check" -m 20 -w '%{http_code}' -H @- "https://$host/check" || true)
+  case $code in 200 | 424) break ;; esac
+  sleep 5 # a new address takes a moment
+done
+case $code in
+  200)
+    echo "Gmail works."
+    if grep -q found "$root/target/check"; then echo "Found your \"$THREAD\" email: every recording replies to it."
+    else echo "No \"$THREAD\" email with Muse yet: the first recording starts it, the rest reply to it."; fi ;;
+  424) echo "Gmail refused the app password. Make a new one, then run: ./deploy password"; exit 1 ;;
+  *) echo "The service answered $code. Wait a minute and run ./deploy again."; exit 1 ;;
+esac
+
+cd "$root"
+echo "$host" > host.txt
+echo; echo "Building the watch file"
+./build > target/build.log 2>&1 || { tail -20 target/build.log; exit 1; }
+cp target/muse-watch.wp2app .
+printf 'Bearer %s' "$(cat .key)" | pbcopy
+cat <<T
+
+Done. muse-watch.wp2app is ready for the watch.
+The header value for FMC Companion is on your clipboard (copied, not shown). ./key copies it again.
+T
+open -R muse-watch.wp2app

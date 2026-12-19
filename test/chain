@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# The whole chain on this Mac: watch app (simulator) -> FMC Companion's code -> the service -> a pretend Gmail.
+# test/chain NAME MODE 'simulator script' [empty: no message from Muse yet]
+# TIMES=1: when each request ended and how long it took, in $out/phone
+cd "$(dirname "$0")/.."
+out=shots/chain-$1; rm -rf "$out"; mkdir -p "$out"
+node worker/test/run.js 8795 ${4:-} > "$out/service" 2>&1 & svc=$!
+for _ in $(seq 100); do grep -q ready "$out/service" && break; sleep 0.2; done
+(./sim --headless --realtime --wall 120000 --tcp 7712 --frames "$out" --do "$3" > "$out/sim" 2>&1) & sim=$!
+if [ "$2" != none ]; then
+  for _ in $(seq 400); do nc -z 127.0.0.1 7712 2>/dev/null && break; sleep 0.02; done
+  test/phone/.build/debug/phone 7712 8795 "$2" ${TIMES:-} > "$out/phone" 2>&1 & ph=$!
+fi
+wait $sim; [ -n "${ph:-}" ] && kill $ph && wait $ph 2>/dev/null; sleep 0.3; kill $svc; wait 2>/dev/null
+echo "== $1"; sort "$out/phone" 2>/dev/null | sed -E 's/i=[0-9a-f]+/i=X/; s/n=[0-9]+ (984|[1-9][0-9]*) /n=# \1 /' | uniq -c; grep EMAIL "$out/service"; tail -1 "$out/sim"

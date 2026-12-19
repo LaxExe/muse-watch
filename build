@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Builds target/muse-watch.wp2app, the file that installs on the watch. Installs nothing.
+# Needs: rustup target add thumbv7em-none-eabi; rustup component add llvm-tools; uv
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd)
+cd "$root"
+sdk=$root/.sdk/cmf-watch-sdk
+objcopy=$(find "$(rustc --print sysroot)/lib/rustlib" -name llvm-objcopy | head -1)
+mkdir -p target
+[ -f host.txt ] || cp host.example.txt host.txt
+icon=icon.svg; [ -f icon.private.svg ] && icon=icon.private.svg # your own, never committed
+sips -s format png -z 96 96 "$icon" --out target/icon.png >/dev/null
+uv run -q --locked --project "$sdk" python -m wp2apps.icon target/icon.png target/muse-watch.wp2icon
+export WP2_ICON=$root/target/muse-watch.wp2icon
+cargo build --release
+elf=target/thumbv7em-none-eabi/release/muse-watch
+rm -f target/muse-watch.wp2app
+"$objcopy" -O binary --set-section-flags .data=alloc,load,contents "$elf" target/muse-watch.bin
+uv run -q --locked --project "$sdk" wp2apps pack target/muse-watch.bin --elf "$elf" \
+    --name muse-watch --version "${1:-4}" --output target/muse-watch.wp2app
+uv run -q --locked --project "$sdk" wp2apps info target/muse-watch.wp2app

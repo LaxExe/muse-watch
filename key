@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Copies the header value for FMC Companion to the clipboard.
+cd "$(dirname "$0")" && printf 'Bearer %s' "$(cat .key)" | pbcopy && echo "Copied."

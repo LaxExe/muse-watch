@@ -1,0 +1,11 @@
+{
+  "name": "muse-watch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/service.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
