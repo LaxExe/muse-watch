@@ -1,0 +1,26 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		4D5553450000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 2600; }; buildConfigurationList = 4D5553450000000000000002; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = 4D5553450000000000000003; minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = 4D5553450000000000000004; projectDirPath = ""; projectRoot = ""; targets = (4D5553450000000000000005, ); };
+		4D5553450000000000000002 = {isa = XCConfigurationList; buildConfigurations = (4D5553450000000000000006, 4D5553450000000000000007, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		4D5553450000000000000003 = {isa = PBXGroup; children = (4D5553450000000000000008, 4D5553450000000000000009, 4D555345000000000000000A, 4D5553450000000000000004, ); sourceTree = "<group>"; };
+		4D5553450000000000000004 = {isa = PBXGroup; children = (4D555345000000000000000B, ); name = Products; sourceTree = "<group>"; };
+		4D5553450000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = 4D555345000000000000000C; buildPhases = (4D555345000000000000000D, 4D555345000000000000000E, 4D555345000000000000000F, ); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (4D5553450000000000000008, 4D5553450000000000000009, ); name = MuseWatch; productName = MuseWatch; productReference = 4D555345000000000000000B; productType = "com.apple.product-type.application"; };
+		4D5553450000000000000006 = {isa = XCBuildConfiguration; buildSettings = {ONLY_ACTIVE_ARCH = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; }; name = Debug; };
+		4D5553450000000000000007 = {isa = XCBuildConfiguration; buildSettings = {SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; name = Release; };
+		4D5553450000000000000008 = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+		4D5553450000000000000009 = {isa = PBXFileSystemSynchronizedRootGroup; path = Kit; sourceTree = "<group>"; };
+		4D555345000000000000000A = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4D555345000000000000000B = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MuseWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D555345000000000000000C = {isa = XCConfigurationList; buildConfigurations = (4D5553450000000000000010, 4D5553450000000000000011, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		4D555345000000000000000D = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		4D555345000000000000000E = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		4D555345000000000000000F = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		4D5553450000000000000010 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Info.plist; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = "app.musewatch.k7d4q2"; PRODUCT_NAME = MuseWatch; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Debug; };
+		4D5553450000000000000011 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Info.plist; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; IPHONEOS_DEPLOYMENT_TARGET = 17.0; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks"; MARKETING_VERSION = 1.0; PRODUCT_BUNDLE_IDENTIFIER = "app.musewatch.k7d4q2"; PRODUCT_NAME = MuseWatch; SDKROOT = iphoneos; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = 1; }; name = Release; };
+	};
+	rootObject = 4D5553450000000000000001;
+}

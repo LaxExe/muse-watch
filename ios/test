@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Tests on a Mac that has only Apple's command line tools; with Xcode, plain `swift test` does it.
+cd "$(dirname "$0")"
+d=/Library/Developer/CommandLineTools/Library/Developer
+exec swift test -Xswiftc -F -Xswiftc $d/Frameworks -Xlinker -F -Xlinker $d/Frameworks \
+    -Xlinker -rpath -Xlinker $d/Frameworks -Xlinker -rpath -Xlinker $d/usr/lib "$@"

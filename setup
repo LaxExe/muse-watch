@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Once after cloning: fetches the watch SDK this app is built with. Needs git, rustup and uv.
+set -euo pipefail
+cd "$(dirname "$0")"
+sdk=.sdk/cmf-watch-sdk
+[ -d "$sdk" ] || git clone -q https://github.com/fmctools/cmf-watch-sdk "$sdk"
+git -C "$sdk" checkout -q 3d9de6531dad9ca0459c0dd21395d529003e77f3
+rustup target add thumbv7em-none-eabi
+rustup component add llvm-tools

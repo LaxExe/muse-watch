@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Runs the app on this Mac: ./sim opens a window, ./sim --help lists the options.
+# Mouse = touch, Esc = crown press. CARGO_ENCODED_RUSTFLAGS because this path may contain spaces.
+set -euo pipefail
+root=$(cd "$(dirname "$0")" && pwd)
+sdk=$root/.sdk/cmf-watch-sdk
+host=$(rustc -vV | sed -n 's/^host: //p')
+lib=$sdk/sim/target/$host/release
+(cd "$sdk/sim" && cargo build --release -q --target "$host")
+us=$'\x1f'
+flags="--cfg${us}wp2_sim${us}--check-cfg=cfg(wp2_sim)${us}-Lnative=$lib${us}-Clink-arg=-Wl,-rpath,$lib"
+(cd "$root" && CARGO_ENCODED_RUSTFLAGS="$flags" cargo build -q --target "$host" --target-dir "$root/target/sim" \
+    --config profile.dev.overflow-checks=false --config profile.dev.debug-assertions=false)
+export WP2_SIM_ROOT=$root
+exec "$root/target/sim/$host/debug/muse-watch" "$@"
